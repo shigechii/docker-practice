@@ -1,0 +1,16 @@
+# syntax=docker/dockerfile:1
+# マルチステージだが prune しないため、開発用の依存が本番イメージに残る
+FROM node:latest AS build
+WORKDIR /app
+COPY . .
+RUN --mount=type=cache,target=/root/.npm npm install
+RUN npm run build
+# pruneしないので、開発用の依存がイメージに残る
+# RUN npm prune --omit=dev
+
+FROM node:latest AS prod
+WORKDIR /app
+COPY --from=build /app/package.json ./package.json
+COPY --from=build /app/node_modules ./node_modules
+COPY --from=build /app/dist ./dist
+CMD ["npm", "run", "start:prod"]

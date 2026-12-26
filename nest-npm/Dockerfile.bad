@@ -1,0 +1,10 @@
+# syntax=docker/dockerfile:1
+# 1ステージで全て入れることで、イメージサイズが上がることを確認する
+FROM node:latest
+WORKDIR /app
+COPY . .
+RUN --mount=type=cache,target=/root/.npm npm install
+RUN npm run build
+# pruneしないので、開発用の依存がイメージに残る
+# RUN npm prune --omit=dev
+CMD ["npm", "run", "start:prod"]
