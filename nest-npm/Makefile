@@ -72,3 +72,9 @@ flood:
 	python3 -c 'print("{\"data\":\"" + "a"*1200000 + "\"}")' > /tmp/big.json
 	curl -i -X POST localhost:5001 -H 'Content-Type: application/json' --data-binary @/tmp/big.json
 
+# 脆弱性を調べる
+trivy:
+	trivy image --severity HIGH,CRITICAL $(IMAGE_NAME):better
+
+trivy-bad:
+	trivy image --severity HIGH,CRITICAL $(IMAGE_NAME):bad
