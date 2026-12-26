@@ -7,6 +7,7 @@ async function bootstrap() {
     instrument: ObserveInstrument,
   });
   app.use(express.json({ limit: '1mb' }));
+  app.enableShutdownHooks();
   await app.listen(process.env.PORT ?? 3000);
 }
 await bootstrap();
